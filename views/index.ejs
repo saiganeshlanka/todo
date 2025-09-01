@@ -1,0 +1,24 @@
+<%- include("layout", { body: `
+  <div class="todo-box">
+    <h1>✅ To-Do List</h1>
+
+    <ul>
+      ${tasks.map(task => `
+        <li>
+          <form action="/toggle/${task._id}" method="POST" style="display:inline;">
+            <button class="toggle-btn">${task.completed ? "✅" : "❌"}</button>
+          </form>
+          ${task.name}
+          <form action="/delete/${task._id}" method="POST" style="display:inline;">
+            <button class="delete-btn">🗑️</button>
+          </form>
+        </li>
+      `).join("")}
+    </ul>
+
+    <form action="/add" method="POST" class="add-form">
+      <input type="text" name="task" placeholder="Enter a task" required>
+      <button type="submit">➕ Add Task</button>
+    </form>
+  </div>
+` }) %>
